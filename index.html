@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Aenora V5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           PETUNJUK UTAMA: KELOLA BACKGROUND & WARNA DI SINI
+           ========================================================================== */
+        :root {
+            --bg-color: #080808; 
+            --accent-color: #ff2a2a; /* Merah Neon */
+            --accent-glow: rgba(255, 42, 42, 0.4);
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            
+            /* PETUNJUK BACKGROUND FOTO UTAMA */
+            --bg-image: url('background.jpg'); 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: linear-gradient(rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0.9)), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-color);
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
+
+        /* ==========================================================================
+           1. LOADING SCREEN (WELCOME TO MY PORTOFOLIO - Huruf Muncul Berurutan dari Kiri)
+           ========================================================================== */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 20px;
+        }
+
+        #loading-screen.fade-out {
+            transform: translateY(-100%);
+        }
+
+        .welcome-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .word-space {
+            width: 15px;
+        }
+
+        .welcome-letter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-color);
+            font-weight: 900;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateX(-80px);
+            animation: letterSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+        }
+
+        .welcome-letter.highlight {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Delay Animasi Huruf */
+        .l-1 { animation-delay: 0.05s; }
+        .l-2 { animation-delay: 0.10s; }
+        .l-3 { animation-delay: 0.15s; }
+        .l-4 { animation-delay: 0.20s; }
+        .l-5 { animation-delay: 0.25s; }
+        .l-6 { animation-delay: 0.30s; }
+        .l-7 { animation-delay: 0.35s; }
+        .l-8 { animation-delay: 0.45s; }
+        .l-9 { animation-delay: 0.50s; }
+        .l-10 { animation-delay: 0.60s; }
+        .l-11 { animation-delay: 0.65s; }
+        .l-12 { animation-delay: 0.75s; }
+        .l-13 { animation-delay: 0.80s; }
+        .l-14 { animation-delay: 0.85s; }
+        .l-15 { animation-delay: 0.90s; }
+        .l-16 { animation-delay: 0.95s; }
+        .l-17 { animation-delay: 1.00s; }
+        .l-18 { animation-delay: 1.05s; }
+        .l-19 { animation-delay: 1.10s; }
+        .l-20 { animation-delay: 1.15s; }
+        .l-21 { animation-delay: 1.20s; }
+
+        @keyframes letterSlideIn {
+            0% { opacity: 0; transform: translateX(-80px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGASI
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        nav { display: flex; gap: 8px; }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 12px;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            color: var(--accent-color);
+            background: rgba(255, 42, 42, 0.05);
+        }
+
+        /* ==========================================================================
+           3. STRUKTUR HALAMAN MULTI-SLIDE
+           ========================================================================== */
+        .page-container {
+            width: 300%; 
+            height: 100vh;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        section {
+            width: 100vw; 
+            height: 100vh;
+            padding: 90px 25px 30px 25px; 
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto; 
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .section-title span { 
+            color: var(--accent-color); 
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .sub-section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            margin: 15px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sub-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ==========================================================================
+           HALAMAN 1: HOME
+           ========================================================================== */
+        .welcome-tag {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .main-title {
+            font-size: 2.4rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .main-title span {
+            color: var(--accent-color);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            animation: pulseEffect 2s infinite;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        @keyframes pulseEffect {
+            0% { box-shadow: 0 0 0 0 rgba(255, 42, 42, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 42, 42, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 42, 42, 0); }
+        }
+
+        /* Diubah Menjadi 3 Kolom Sesuai Jumlah Sisa Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .tech-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+        .tech-item p { font-size: 0.6rem; margin-top: 4px; color: #fff; font-weight: 600;}
+
+        /* ==========================================================================
+           HALAMAN 2: ABOUT
+           ========================================================================== */
+        .photo-placeholder-box {
+            width: 100%;
+            height: 180px;
+            border: 2px dashed rgba(255, 42, 42, 0.3);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .service-card i { font-size: 1.4rem; color: var(--accent-color); margin-bottom: 8px; }
+        .service-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .service-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+        /* ==========================================================================
+           HALAMAN 3: CONTACT
+           ========================================================================== */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 14px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .contact-card:active {
+            transform: scale(0.97);
+            border-color: var(--accent-color);
+        }
+
+        .contact-card i { font-size: 1.4rem; color: var(--accent-color); width: 25px; text-align: center; }
+        .contact-info h4 { font-size: 0.9rem; }
+        .contact-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+        .fake-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        .fake-form input, .fake-form textarea {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.8rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .fake-form input:focus, .fake-form textarea:focus { border-color: var(--accent-color); }
+        .btn-submit {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="welcome-row">
+            <span class="welcome-letter l-1">W</span>
+            <span class="welcome-letter l-2">E</span>
+            <span class="welcome-letter l-3">L</span>
+            <span class="welcome-letter l-4">C</span>
+            <span class="welcome-letter l-5">O</span>
+            <span class="welcome-letter l-6">M</span>
+            <span class="welcome-letter l-7">E</span>
+            <div class="word-space"></div>
+            <span class="welcome-letter l-8">T</span>
+            <span class="welcome-letter l-9">O</span>
+        </div>
+        <div class="welcome-row">
+            <span class="welcome-letter highlight l-10">M</span>
+            <span class="welcome-letter highlight l-11">Y</span>
+            <div class="word-space"></div>
+            <span class="welcome-letter highlight l-12">P</span>
+            <span class="welcome-letter highlight l-13">O</span>
+            <span class="welcome-letter highlight l-14">R</span>
+            <span class="welcome-letter highlight l-15">T</span>
+            <span class="welcome-letter highlight l-16">O</span>
+            <span class="welcome-letter highlight l-17">F</span>
+            <span class="welcome-letter highlight l-18">O</span>
+            <span class="welcome-letter highlight l-19">L</span>
+            <span class="welcome-letter highlight l-20">I</span>
+            <span class="welcome-letter highlight l-21">O</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">Aenora<span>.</span></div>
+        <nav>
+            <button class="nav-btn active" onclick="navigateToPage(0)">HOME</button>
+            <button class="nav-btn" onclick="navigateToPage(1)">ABOUT</button>
+            <button class="nav-btn" onclick="navigateToPage(2)">CONTACT</button>
+        </nav>
+    </header>
+
+    <div class="page-container" id="pageContainer">
+        
+        <section id="home">
+            <p class="welcome-tag">Welcome</p>
+            <h1 class="main-title">Hello Everyone<br>I'm <span>Aenora val Glachier</span></h1>
+            <p class="description">I am a web developer focused on building modern, responsive, and efficient websites. With a growing expertise in digital creation.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>40+</h3>
+                    <p>Project Done</p>
+                </div>
+                <div class="stat-card">
+                    <h3>1+</h3>
+                    <p>Years Exp</p>
+                </div>
+                <div class="stat-card">
+                    <h3>0+</h3>
+                    <p>Clients</p>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary" onclick="navigateToPage(2); return false;">Hire me <i class="fas fa-arrow-right"></i></a>
+                <a href="#" class="btn btn-secondary" onclick="downloadCV(); return false;">Download CV</a>
+            </div>
+
+            <div class="sub-section-title">My Tech Stack</div>
+            <div class="tech-grid">
+                <div class="tech-item"><i class="fab fa-html5" style="color: #e34f26;"></i><p>HTML</p></div>
+                <div class="tech-item"><i class="fab fa-css3-alt" style="color: #1572b6;"></i><p>CSS</p></div>
+                <div class="tech-item"><i class="fab fa-js-square" style="color: #f7df1e;"></i><p>JS</p></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">About <span>Me</span></h2>
+            
+            <div class="photo-placeholder-box">
+    <img src="https://uploads.onecompiler.io/43z5ckk8b/1781613190347/29479.gif" alt="Foto Profil"
+    style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+</div>
+
+            <p class="description">Saya adalah seorang kreator dan pengembang web yang suka mengeksplorasi desain futuristik dan coding yang bersih untuk perangkat seluler maupun desktop.</p>
+            
+            <div class="sub-section-title">What I Do</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-code"></i>
+                    <h4>Web Dev</h4>
+                    <p>Membuat website responsif & cepat.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h4>UI Design</h4>
+                    <p>Desain tema gelap & modern neon.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact <span>Me</span></h2>
+            <p class="description">Tekan salah satu tombol di bawah untuk langsung terhubung dengan akun pribadi saya.</p>
+            
+            <div class="contact-list">
+                <a href="https://www.tiktok.com/@4l0noura_?_r=1&_t=ZS-97G8qujHhKx" target="_blank" class="contact-card">
+                    <i class="fab fa-tiktok"></i>
+                    <div class="contact-info">
+                        <h4>TikTok Portal</h4>
+                        <p>4I0Nnoura</p>
+                    </div>
+                </a>
+
+                <a href="mailto:pratamaguntur504@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-info">
+                        <h4>Direct Email</h4>
+                        <p>pratamaguntur504@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/085809654413" target="_blank" class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <div class="contact-info">
+                        <h4>WhatsApp Chat</h4>
+                        <p>085809654413</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="sub-section-title">Quick Message</div>
+            <div class="fake-form">
+                <input type="text" id="senderName" placeholder="Nama Kamu" required>
+                <textarea id="senderMessage" rows="3" placeholder="Tulis pesan singkat..." required></textarea>
+                <button class="btn-submit" onclick="sendFakeMessage()">Kirim Pesan</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loading-screen');
+                loadingScreen.classList.add('fade-out');
+            }, 3800); 
+        });
+
+        function navigateToPage(pageIndex) {
+            const container = document.getElementById('pageContainer');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            container.style.transform = `translateX(-${pageIndex * 100}vw)`;
+            
+            buttons.forEach((btn, index) => {
+                if(index === pageIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function downloadCV() {
+            alert("Memulai pengunduhan file CV... (Simulasi)");
+        }
+
+        function sendFakeMessage() {
+            const name = document.getElementById('senderName').value;
+            const msg = document.getElementById('senderMessage').value;
+            
+            if(name === "" || msg === "") {
+                alert("Harap isi nama dan pesan kamu terlebih dahulu!");
+            } else {
+                alert("Halo " + name + ", pesan kamu berhasil disimulasikan!");
+                document.getElementById('senderName').value = "";
+                document.getElementById('senderMessage').value = "";
+            }
+        }
+    </script>
+</body>
+</html>
